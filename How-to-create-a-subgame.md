@@ -49,3 +49,28 @@ In the map files, you have to fill a `map` table, with these keys and correspond
 - `pos_x`, `pos_y` : the horizontal and vertical pos of the displayed map. This is only useful if the real map is bigger than the displayed map. Default: 0
 - `displayed_x`, `displayed_y` : the number of displayed nodes. It can't be greater than the map width/height. Default: width, height.
 - `nodes` : The nodes table, in the format nodes[y][x]. It cannot be empty ans has no default value.
+
+Example of map definition:
+```lua
+map.background = RGB(255,0,0) -- Red background
+map.displayed_x = 5 -- 5x5 nodes displayed
+map.displayed_y = 5
+map.pos_x = 1 -- Center the map
+map.pos_y = 1
+-- 7x7 nodes map. Note: the nodes "wall", "tree" and "house" have to be registered in the init.lua file
+map.nodes = {
+{"wall", "wall", "wall", "wall",  "wall", "wall", "wall"},
+{"wall", "none", "none", "none",  "none", "none", "wall"},
+{"wall", "none", "tree", "tree",  "tree", "none", "wall"},
+{"wall", "none", "tree", "house", "tree", "none", "wall"},
+{"wall", "none", "tree", "tree",  "tree", "none", "wall"},
+{"wall", "none", "none", "none",  "none", "none", "wall"},
+{"wall", "wall", "wall", "wall",  "wall", "wall", "wall"}
+}
+```
+
+## The subgame script
+
+The subgame lua script is the init.lua file in the subgame folder.
+
+It registers nodes, actions on callbacks, etc.
